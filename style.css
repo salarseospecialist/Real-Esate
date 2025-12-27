@@ -1,0 +1,1041 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  align-items: flex-start; /* ⬅️ KEY CHANGE */
+  padding: 15px 80px; /* ⬅️ reduced top padding */
+  position: fixed;
+  top: 0; /* ⬅️ FORCE TOP */
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* MENU */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 6px;
+  font-size: 18px;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #ff004f;
+  transition: 0.3s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px;
+  background: url("images/background.webp") center/cover no-repeat;
+}
+
+.hero-text span {
+  color: #ff004f;
+}
+
+.hero-text p {
+  font-size: 24px;
+}
+
+/* ABOUT */
+#about {
+  padding: 120px;
+}
+
+.about-container {
+  display: flex;
+  gap: 60px;
+}
+
+.about-left img {
+  width: 320px;
+  border-radius: 15px;
+}
+
+.about-right p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+/* TABS */
+.tabs {
+  margin: 30px 0;
+}
+
+.tabs span {
+  margin-right: 30px;
+  cursor: pointer;
+  position: relative;
+  font-size: 18px;
+}
+
+.tabs span.active {
+  color: #ff004f;
+}
+
+.tabs span.active::after {
+  content: "";
+  width: 50%;
+  height: 3px;
+  background: #ff004f;
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-content ul li {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+/* STATS / RESULTS */
+#stats {
+  padding: 120px;
+  text-align: center;
+}
+
+#stats h2 {
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+.stats-images img {
+  max-width: 90%;
+  margin: 30px auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* REVIEWS */
+#reviews {
+  padding: 120px;
+}
+
+#reviews h2 {
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.reviews-grid img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* CONTACT */
+#contact {
+  padding: 120px;
+  background: radial-gradient(circle at top left, #111, #000);
+}
+
+#contact h2 {
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.contact-left p {
+  font-size: 18px;
+  margin: 15px 0;
+  color: #bbb;
+}
+
+.contact-left button {
+  margin-top: 30px;
+  background: #ff004f;
+  border: none;
+  padding: 14px 35px;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-right {
+  max-width: 520px;
+  width: 100%;
+}
+
+.contact-right input,
+.contact-right textarea {
+  width: 100%;
+  background: #1c1c1c;
+  border: none;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.submit-btn {
+  background: #ff004f;
+  border: none;
+  padding: 14px 40px;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===============================
+   🌈 GLOBAL IMAGE COLOR GLOW
+================================ */
+img {
+  transition: box-shadow 0.4s;
+}
+
+img:hover {
+  animation: colorRun 3s linear infinite;
+}
+
+/* Running color glow */
+@keyframes colorRun {
+  0% {
+    box-shadow: 0 0 25px red;
+  }
+  10% {
+    box-shadow: 0 0 25px orange;
+  }
+  20% {
+    box-shadow: 0 0 25px yellow;
+  }
+  30% {
+    box-shadow: 0 0 25px lime;
+  }
+  40% {
+    box-shadow: 0 0 25px green;
+  }
+  50% {
+    box-shadow: 0 0 25px cyan;
+  }
+  60% {
+    box-shadow: 0 0 25px blue;
+  }
+  70% {
+    box-shadow: 0 0 25px purple;
+  }
+  80% {
+    box-shadow: 0 0 25px hotpink;
+  }
+  90% {
+    box-shadow: 0 0 25px white;
+  }
+  100% {
+    box-shadow: 0 0 25px red;
+  }
+}
+
+/* ===============================
+   🟢 BOUNCE EFFECT (ONLY RESULTS & REVIEWS)
+================================ */
+.stats-images img:hover,
+.reviews-grid img:hover {
+  animation: colorRun 3s linear infinite, bounce 0.8s ease;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-12px);
+  }
+  60% {
+    transform: translateY(6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+/* ===============================
+   🚀 SERVICES SECTION
+================================ */
+#services {
+  padding: 120px;
+  text-align: center;
+}
+
+#services h2 {
+  font-size: 48px;
+  margin-bottom: 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.service-box {
+  background: #111;
+  padding: 40px 30px;
+  border-radius: 16px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+/* POP + GLOW EFFECT */
+.service-box:hover {
+  transform: scale(1.08);
+  animation: colorRun 3s linear infinite;
+}
+
+.service-box h3 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  color: #ff004f;
+}
+
+.service-box p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #ccc;
+}
+/* ===============================
+   🔥 SERVICE-STYLE BUTTON
+   (Download CV + Submit)
+================================ */
+
+.service-btn {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  padding: 14px 38px;
+  border-radius: 16px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+}
+
+/* Same POP + GLOW as Services boxes */
+.service-btn:hover {
+  transform: scale(1.08);
+  animation: colorRun 3s linear infinite;
+}
+/* ===============================
+   🔴 RED COLOR FOR CV + SUBMIT BUTTON
+================================ */
+
+.service-btn {
+  background: #ff004f; /* Red */
+}
+/* Smooth color transition for typing text */
+#typing-text {
+  transition: color 0.5s ease;
+}
+/* Prevent text jumping while typing */
+#typing-text {
+  display: inline-block;
+  min-height: 1.2em;
+  transition: color 0.6s ease;
+}
+/* ===============================
+   🖼️ ABOUT IMAGE POP + GLOW
+================================ */
+
+.popup-glow {
+  transition: transform 0.4s ease;
+}
+
+.popup-glow:hover {
+  transform: scale(1.08);
+  animation: colorRun 3s linear infinite;
+}
+/* ===============================
+   ✍️ MESSAGE INPUT GLOW + POP
+================================ */
+
+.input-glow {
+  transition: transform 0.3s ease;
+}
+
+.input-glow:hover,
+.input-glow:focus {
+  transform: scale(1.03);
+  animation: colorRun 3s linear infinite;
+  outline: none;
+}
+/* ===============================
+   | BLINKING CURSOR
+================================ */
+
+#typing-text::after {
+  content: "|";
+  margin-left: 6px;
+  animation: blink 1s infinite;
+  color: currentColor;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+/* ===============================
+   🎬 SCROLL REVEAL ANIMATION
+================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ===============================
+   🚀 HERO CTA BUTTON
+================================ */
+
+.hero-cta {
+  margin-top: 30px;
+}
+/* ===============================
+   ⭐ TRUST BADGES
+================================ */
+
+.trust-badges {
+  display: flex;
+  gap: 18px;
+  margin-top: 25px;
+  align-items: center;
+}
+
+.trust-badges img {
+  width: 45px;
+  opacity: 0.85;
+  transition: transform 0.3s ease;
+}
+
+.trust-badges img:hover {
+  transform: scale(1.15);
+  animation: colorRun 3s linear infinite;
+  opacity: 1;
+}
+/* ===============================
+   🔧 FIX SERVICE BOX POP ISSUE
+================================ */
+
+/* Allow hover scale after reveal */
+.service-box.reveal.active:hover {
+  transform: scale(1.08);
+  animation: colorRun 3s linear infinite;
+}
+/* ===============================
+   🔝 FORCE NAV MENU TO RIGHT
+================================ */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+nav ul {
+  position: absolute;
+  top: 20px;
+  right: 80px; /* ⬅️ PUSH TO RIGHT */
+  margin: 0;
+  padding: 0;
+}
+
+/* ===============================
+   📱 MOBILE ANIMATION TUNING
+================================ */
+@media (max-width: 768px) {
+  /* Reduce pop scale on mobile */
+  .service-box:hover,
+  .service-box.reveal.active:hover,
+  .popup-glow:hover,
+  .service-btn:hover,
+  .text-glow:hover {
+    transform: scale(1.03);
+  }
+
+  /* Reduce glow intensity */
+  img:hover,
+  .service-box:hover,
+  .service-btn:hover,
+  .input-glow:hover,
+  .input-glow:focus {
+    box-shadow: 0 0 15px rgba(255, 0, 79, 0.6);
+  }
+
+  /* Faster scroll reveal on mobile */
+  .reveal {
+    transition: all 0.6s ease;
+  }
+
+  /* Slightly smaller buttons */
+  .service-btn {
+    padding: 12px 32px;
+    font-size: 16px;
+  }
+}
+/* ===============================
+   📱 MOBILE INTERFACE (SMALL SCREENS)
+================================ */
+@media only screen and (max-width: 600px) {
+  /* HERO SECTION */
+  #hero {
+    min-height: 100vh;
+    padding: 100px 20px 60px;
+    background: url("images/mobilebg.webp") center/cover no-repeat;
+    text-align: center;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    margin-top: 15px;
+  }
+
+  /* CTA BUTTON */
+  .hero-cta {
+    margin-top: 25px;
+    font-size: 16px;
+  }
+
+  /* TRUST BADGES */
+  .trust-badges {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .trust-badges img {
+    width: 38px;
+  }
+
+  /* NAV MENU (TEMPORARY SIMPLE MOBILE VIEW) */
+  nav ul {
+    top: 15px;
+    right: 20px;
+    gap: 18px;
+    font-size: 14px;
+  }
+
+  /* ABOUT SECTION */
+  #about {
+    padding: 80px 20px;
+  }
+
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-left img {
+    width: 220px;
+    margin-bottom: 25px;
+  }
+
+  /* SERVICES */
+  #services {
+    padding: 80px 20px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* REVIEWS */
+  #reviews {
+    padding: 80px 20px;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 80px 20px;
+  }
+
+  .contact-container {
+    flex-direction: column;
+  }
+}
+#about h2,
+#services h2,
+#reviews h2,
+#contact h2 {
+  font-size: 30px;
+}
+
+.about-right p {
+  font-size: 15px;
+}
+
+.service-box h3 {
+  font-size: 22px;
+}
+
+.service-box p {
+  font-size: 15px;
+}
+/* ===============================
+   📱 MOBILE HAMBURGER MENU
+================================ */
+
+.menu-icon {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Mobile view */
+@media (max-width: 320px) {
+  .menu-icon {
+    display: block;
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 1100;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    gap: 18px;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+}
+/* ===============================
+   📱 MOBILE LOGO POSITION
+================================ */
+@media (max-width: 600px) {
+  nav {
+    padding: 12px 20px;
+  }
+}
+/* ===============================
+   📱 MOBILE HERO TEXT ALIGNMENT
+================================ */
+@media (max-width: 600px) {
+  .hero-text {
+    text-align: left;
+    max-width: 90%;
+    margin-left: 0;
+  }
+
+  .hero-text h1,
+  .hero-text p {
+    text-align: left;
+  }
+}
+/* ===============================
+   📱 MOBILE CTA ALIGNMENT
+================================ */
+@media (max-width: 600px) {
+  .hero-cta {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .hero-text {
+    text-align: left;
+    max-width: 90%;
+  }
+}
+/* ===============================
+   🔗 SOCIAL ICONS (GLOW + POP)
+================================ */
+
+.social-icons {
+  display: flex;
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.social-icons img {
+  width: 32px;
+}
+
+.icon-glow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.icon-glow:hover {
+  transform: scale(1.15);
+  animation: colorRun 3s linear infinite;
+}
+/* ===============================
+   💬 WHATSAPP FLOAT BUTTON
+================================ */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 2000;
+}
+
+.whatsapp-float img {
+  width: 55px;
+}
+/* ===============================
+   🔗 SOCIAL ICONS BOTTOM CENTER
+================================ */
+
+.social-icons {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+}
+/* ===============================
+   © FOOTER COPYRIGHT
+================================ */
+
+.site-footer {
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 14px;
+  color: #aaa;
+  background: #080808;
+}
+
+/* ===============================
+   © FOOTER COPYRIGHT (BOTTOM LEFT)
+================================ */
+
+.site-footer {
+  position: fixed;
+  bottom: 15px;
+  left: 20px;
+  font-size: 14px;
+  color: #aaa;
+  background: transparent;
+  z-index: 1500;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .site-footer {
+    font-size: 12px;
+    bottom: 70px; /* avoid WhatsApp & social icons */
+  }
+}
+/* ===============================
+   🟢 GREEN ALGORITHM LINE PATTERNS
+================================ */
+
+#pattern-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgb(0, 0, 0); /* ensure black base */
+}
+
+/* keep content above */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+/* ===============================
+   🎯 HERO TEXT – RESPONSIVE SIZE + POSITION
+================================ */
+
+.hero-text {
+  max-width: 600px;
+
+  margin-left: clamp(8px, 5vw, 80px);
+}
+
+/* MAIN HEADING */
+.hero-text h1 {
+  font-size: clamp(30px, 4.5vw, 58px); /* desktop thora chota */
+  line-height: 1.2;
+}
+
+/* SUB TEXT */
+.hero-text p {
+  font-size: clamp(15px, 2vw, 22px);
+  line-height: 1.6;
+}
+/* 🚫 DISABLE ALL ANIMATIONS & GLOW FOR LOGO */
+.logo,
+.logo:hover {
+  animation: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+/* ===============================
+   🔒 NAVBAR ALWAYS ON TOP (ALL SLIDES)
+================================ */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999; /* VERY IMPORTANT */
+  background: transparent; /* keep background image visible */
+}
+
+/* Make sure slides/sections never cover navbar */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Push content down so navbar does not overlap */
+#hero,
+#about,
+#stats,
+#services,
+#reviews,
+#contact {
+  padding-top: 120px;
+}
+/* ===============================
+   📱 MOBILE NAV MENU FIX
+================================ */
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    gap: 18px;
+    z-index: 9999;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+#pattern-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* ⬅️ push behind everything */
+  pointer-events: none; /* ⬅️ allow clicks through */
+}
+/* ===============================
+   🔒 MOBILE MENU CLICK FIX
+================================ */
+
+nav {
+  z-index: 10000 !important;
+}
+
+nav ul {
+  z-index: 10001 !important;
+}
+
+.menu-icon {
+  z-index: 10002 !important;
+}
+/* ===============================
+   📱 MOBILE NAV MENU FIX
+================================ */
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: #111;
+    padding: 20px;
+    border-radius: 14px;
+    flex-direction: column;
+    gap: 18px;
+    width: 200px;
+    z-index: 10001;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  nav ul li a {
+    font-size: 18px;
+    padding: 8px 0;
+  }
+}
+/* FORCE NAV ABOVE EVERYTHING */
+nav {
+  z-index: 10000 !important;
+}
+
+.menu-icon {
+  z-index: 10002 !important;
+}
+/* ===============================
+   📱 MOBILE MENU ATTACHED TO ☰
+================================ */
+
+@media (max-width: 768px) {
+  nav {
+    position: fixed;
+  }
+
+  .menu-icon {
+    display: block;
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10002;
+  }
+
+  nav ul {
+    display: none;
+    position: absolute; /* 🔥 attach to nav */
+    top: 55px; /* 🔥 just below ☰ */
+    right: 20px; /* 🔥 aligned with ☰ */
+    background: #111;
+    padding: 18px 22px;
+    border-radius: 16px;
+    flex-direction: column;
+    gap: 16px;
+    width: 190px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    z-index: 10001;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  nav ul li a {
+    font-size: 18px;
+    padding: 6px 0;
+  }
+}
+@media (max-width: 768px) {
+  nav ul {
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.25s ease;
+  }
+
+  nav ul.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+/* ===============================
+   🔝 LOGO – TRUE TOP LEFT CORNER
+================================ */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+}
+
+/* LOGO FIXED TO CORNER */
+.logo {
+  position: fixed;
+  top: 14px;
+  left: 20px;
+  width: 210px; /* smaller logo */
+  z-index: 10005;
+}
+
+/* PUSH MENU TO RIGHT SO IT DOESN'T OVERLAP LOGO */
+nav ul {
+  position: fixed;
+  top: 20px;
+  right: 80px;
+}
+
+/* ===============================
+   📱 MOBILE ADJUSTMENT
+================================ */
+
+@media (max-width: 768px) {
+  .logo {
+    width: 150px;
+    top: 12px;
+    left: 15px;
+  }
+}
